@@ -1,7 +1,11 @@
 
 add_subdirectory("keygen")
 
-add_c_library(keygen-options Options.c)
+set(keygen_options_sources Options.c)
+if(WIN32)
+    list(APPEND keygen_options_sources GetoptCompat.c)
+endif()
+add_c_library(keygen-options ${keygen_options_sources})
 add_c_library(keygen-output Output.c)
 target_compile_definitions(keygen-output PRIVATE -DKEYGEN_VERSION="${PROJECT_VERSION}")
 

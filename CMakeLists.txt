@@ -38,21 +38,25 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CompilerOptions)
-add_common_flags(-Wall
-    -Wextra
-    -Werror
-    -pedantic
-    -pedantic-errors
-    -Wshadow
-    -Wnull-dereference
-    -Wconversion
-    -Wsign-conversion
-    )
-add_cpp_flags(-Wold-style-cast
-    -Wold-style-cast
-    -Wnon-virtual-dtor
-    -Woverloaded-virtual
-    )
+if(MSVC)
+    add_common_flags(/W4 /WX)
+else()
+    add_common_flags(-Wall
+        -Wextra
+        -Werror
+        -pedantic
+        -pedantic-errors
+        -Wshadow
+        -Wnull-dereference
+        -Wconversion
+        -Wsign-conversion
+        )
+    add_cpp_flags(-Wold-style-cast
+        -Wold-style-cast
+        -Wnon-virtual-dtor
+        -Woverloaded-virtual
+        )
+endif()
 
 
 include(Sanitizer)

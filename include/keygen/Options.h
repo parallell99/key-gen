@@ -27,7 +27,11 @@
 
 #pragma once
 
+#ifdef _WIN32
+#include "keygen/GetoptCompat.h"
+#else
 #include <getopt.h>
+#endif
 #include <stdbool.h>
 
 #include "keygen/KeyGen.h"
